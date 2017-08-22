@@ -21,7 +21,38 @@ MODULE
 
 ******Landing Burn******
 
-It will do a thrust reverser before touchdown, not fall on the ground with the speed of 5-10 meters per second.
+It will do a thrust reverser before touchdown, not fall on the ground with the speed of 5-10 MPS.
+
+The parameters of the engine need to be set using ModuleEngines / ModuleEnginesFX / ModuleEnginesRF such as the code below:
+
+```
+MODULE
+{
+	name = ModuleEnginesFX
+	thrustVectorTransformName = thrustTransform
+	throttleLocked = True
+	exhaustDamage = True
+	allowShutdown = False
+	powerEffectName = running
+	ignitionThreshold = 0.1
+	minThrust = 0
+	maxThrust = 28
+	heatProduction = 550
+	EngineType = SolidBooster
+	PROPELLANT
+	{
+		name = SolidFuel
+		ratio = 1.0
+		DrawGauge = True
+	}
+	atmosphereCurve
+	{
+		key = 0 154
+		key = 1 118
+		key = 6 0.001
+	}
+}
+```
 
 That's only one variable of this Module:
 
@@ -37,6 +68,33 @@ MODULE
 ```
 ***
 
+******Buoy******
+It will deploy a buoy after splashdown.(Not working on land)
+
+The parameters of the deploy buoy need to be set using ModuleAnimateGeneric such as the code below:
+
+```
+MODULE
+{
+	name = ModuleAnimateGeneric
+	animationName = Buoy
+	startEventGUIName = Deploy
+	endEventGUIName = Close
+	actionGUIName = Toggle
+	restrictedNode = bottom
+	allowManualControl = false //Not show a button in the right-click menu
+}
+```
+
+That's 3 variables of this Module:
+
+`buoyancyAfterInflated`Buoyancy after inflated buoy.
+
+`playSoundPath`Inflate sound path.
+
+`volume`Volume of Inflatable sound.
+
+References:
 ```
 MODULE
 {
@@ -46,6 +104,41 @@ MODULE
 	volume = 1.0
 }
 ```
+***
+
+******AirBag******
+
+something
+
+`inflateAltitude`Inflate altitude of the airbag.
+
+`crashToleranceAfterInflated`The crash tolerance (in MPS) after inflated airbag.(It will change back after deflated)
+
+`DeflateTransformName`The Transform Name of the deflation model.
+
+`deflateScaleX`The X axis scale of the deflation model after touchdown.
+
+`deflateScaleY`The Y axis scale of the deflation model after touchdown.
+
+`deflateScaleZ`The Z axis scale of the deflation model after touchdown.
+
+`InflateTransformName`The Transform Name of the inflation model.
+
+`inflateScaleX`The X axis scale of the inflation model after touchdown.
+
+`inflateScaleY`The Y axis scale of the inflation model after touchdown.
+
+`inflateScaleZ`The Z axis scale of the inflation model after touchdown.
+
+`inflateSoundPath`Inflate sound path.
+
+`volume`Volume of Inflatable sound.
+
+`deflateSoundPath`Deflate sound path.
+
+`volume2`Volume of deflectable sound.
+
+References:
 ```
 MODULE
 {
@@ -60,7 +153,6 @@ MODULE
 	inflateScaleX = 0.1
 	inflateScaleY = 0.1
 	inflateScaleZ = 0.1
-
 	inflateSoundPath = ComfortableLanding/Sounds/Inflate_A
 	volume = 1.0
 	deflateSoundPath = ComfortableLanding/Sounds/Touchdown

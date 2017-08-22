@@ -1,4 +1,4 @@
-# **Welcome to the Comfortable-Landing wiki!**
+# **Welcome to the Comfortable Landing wiki!**
 
 Comfortable Landing is a mod for Kerbal Space Program. It can keep your Kerbals safe even in the last minute of a mission.
 

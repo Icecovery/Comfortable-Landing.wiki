@@ -125,6 +125,7 @@ MODULE
 	allowManualControl = false //Not show a button in the right-click menu
 }
 ```
+That's 14 variables of this Module:
 
 `inflateAltitude`Inflate altitude of the airbag.
 

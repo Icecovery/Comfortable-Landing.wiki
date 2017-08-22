@@ -69,6 +69,7 @@ MODULE
 ***
 
 ******Buoy******
+
 It will deploy a buoy after splashdown.(Not working on land)
 
 The parameters of the deploy buoy need to be set using ModuleAnimateGeneric such as the code below:
@@ -108,7 +109,22 @@ MODULE
 
 ******AirBag******
 
-something
+It will deploy an Airbag before landing or splashing so that the pod can touchdown with a high speed and keep the crew safe. It also shows a deflation model after touchdown.
+
+The parameters of the deploy buoy need to be set using ModuleAnimateGeneric such as the code below:
+
+```
+MODULE
+{
+	name = ModuleAnimateGeneric
+	animationName = Airbag
+	startEventGUIName = Deploy
+	endEventGUIName = Close
+	actionGUIName = Toggle
+	restrictedNode = bottom
+	allowManualControl = false //Not show a button in the right-click menu
+}
+```
 
 `inflateAltitude`Inflate altitude of the airbag.
 

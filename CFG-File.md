@@ -70,7 +70,7 @@ MODULE
 
 ******Buoy******
 
-When it coexist with Airbag, Airbag will not do anything.
+**When it coexist with Airbag, Airbag will not do anything.**
 
 It will deploy a buoy after splashdown.(Not working on land)
 

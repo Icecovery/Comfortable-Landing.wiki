@@ -70,6 +70,8 @@ MODULE
 
 ******Buoy******
 
+When it coexist with Airbag, Airbag will not do anything.
+
 It will deploy a buoy after splashdown.(Not working on land)
 
 The parameters of the deploy buoy need to be set using ModuleAnimateGeneric such as the code below:
@@ -108,6 +110,8 @@ MODULE
 ***
 
 ******AirBag******
+
+**When it coexist with Buoy, it will not do anything.**
 
 It will deploy an Airbag before landing or splashing so that the pod can touchdown with a high speed and keep the crew safe. It also shows a deflation model after touchdown.
 

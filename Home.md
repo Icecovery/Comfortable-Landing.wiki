@@ -4,3 +4,5 @@ Comfortable Landing is a mod for Kerbal Space Program. It can keep your Kerbals 
 
 ## Menu
 [CFG File](https://github.com/Icecovery/Comfortable-Landing/wiki/CFG-File)
+
+[Model](https://github.com/Icecovery/Comfortable-Landing/wiki/Model)

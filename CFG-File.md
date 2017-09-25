@@ -89,9 +89,11 @@ MODULE
 }
 ```
 
-That's 3 variables of this Module:
+That's 4 variables of this Module:
 
 `buoyancyAfterInflated`Buoyancy after inflated buoy.
+
+`COBAfterInflated`Center Of Buoyancy after inflated buoy.
 
 `playSoundPath`Inflate sound path.
 
@@ -103,6 +105,7 @@ MODULE
 {
 	name = CL_Buoy
 	buoyancyAfterInflated = 1.2
+        COBAfterInflated = 0.0, 0.0, 0.0
 	playSoundPath = ComfortableLanding/Sounds/Inflate_B
 	volume = 1.0
 }
@@ -129,7 +132,7 @@ MODULE
 	allowManualControl = false //Not show a button in the right-click menu
 }
 ```
-That's 14 variables of this Module:
+That's 13 variables of this Module:
 
 `inflateAltitude`Inflate altitude of the airbag.
 
@@ -137,19 +140,11 @@ That's 14 variables of this Module:
 
 `DeflateTransformName`The Transform Name of the deflation model.
 
-`deflateScaleX`The X axis scale of the deflation model after touchdown.
-
-`deflateScaleY`The Y axis scale of the deflation model after touchdown.
-
-`deflateScaleZ`The Z axis scale of the deflation model after touchdown.
+`deflateScale`The scale of the deflation model after touchdown.
 
 `InflateTransformName`The Transform Name of the inflation model.
 
-`inflateScaleX`The X axis scale of the inflation model after touchdown.
-
-`inflateScaleY`The Y axis scale of the inflation model after touchdown.
-
-`inflateScaleZ`The Z axis scale of the inflation model after touchdown.
+`inflateScale`The scale of the inflation model after touchdown.
 
 `inflateSoundPath`Inflate sound path.
 
@@ -159,6 +154,12 @@ That's 14 variables of this Module:
 
 `volume2`Volume of deflectable sound.
 
+`buoyancyAfterInflated`Buoyancy after inflated airbag.
+
+`COBAfterInflated`Center Of Buoyancy after inflated airbag.
+
+`damageAfterSplashed`Will airbag damage(deflate) after splashed?
+
 References:
 ```
 MODULE
@@ -167,16 +168,15 @@ MODULE
 	inflateAltitude = 50.0
 	crashToleranceAfterInflated = 45.0
 	DeflateTransformName = DeflateTransform
-	deflateScaleX = 1.0
-	deflateScaleY = 1.0
-	deflateScaleZ = 1.0
+	deflateScale = 0.0, 0.0, 0.0
 	InflateTransformName = InflateTransform
-	inflateScaleX = 0.1
-	inflateScaleY = 0.1
-	inflateScaleZ = 0.1
+        inflateScale = 0.1, 0.1, 0.1
 	inflateSoundPath = ComfortableLanding/Sounds/Inflate_A
 	volume = 1.0
 	deflateSoundPath = ComfortableLanding/Sounds/Touchdown
 	volume2 = 1.0
+        buoyancyAfterInflated = 1.2
+        COBAfterInflated = 0.0, 0.0, 0.0
+        damageAfterSplashed = false
 }
 ```
